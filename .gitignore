@@ -7,4 +7,4 @@ node_modules/
 .vscode/
 *.sql
 # Sauvegardes locales de SwimPro
-backups/*.sql
+backups/*.sql!database/seed_demo.sql

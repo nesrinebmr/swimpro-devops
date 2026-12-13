@@ -1,0 +1,36 @@
+# Lance SwimPro avec l'image publiee sur Docker Hub + une base MySQL initialisee automatiquement.
+# Utilisation : docker compose -f docker-compose.hub.yml up -d     puis   http://localhost:8081
+services:
+  web:
+    image: nawel165/swimpro:latest
+    pull_policy: always
+    ports:
+      - "8081:80"
+    environment:
+      DB_HOST: db
+      DB_NAME: swimpro
+      DB_USER: swimpro_user
+      DB_PASS: change_me
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: swimpro
+      MYSQL_USER: swimpro_user
+      MYSQL_PASSWORD: change_me
+      MYSQL_ROOT_PASSWORD: root_pass
+    volumes:
+      - db_data_hub:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./database/seed_demo.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot -proot_pass --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+volumes:
+  db_data_hub:
