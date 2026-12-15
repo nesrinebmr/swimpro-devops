@@ -66,4 +66,4 @@ elseif($page==='my_profile'):
   <section class="panel"><h3>Historique de mes clubs</h3><div class="table-wrap"><table><tr><th>Club</th><th>Ville</th><th>Date d'adhésion</th><th>Date de départ</th><th>Situation</th></tr><?php foreach($history as $r):?><tr><td><?=e($r['club']??'Club supprimé')?></td><td><?=e($r['city']??'—')?></td><td><?=e($r['joined_on'])?></td><td><?=e($r['left_on']??'—')?></td><td><span class="pill <?=empty($r['left_on'])?'good':''?>"><?=empty($r['left_on'])?'Actuel':'Ancien club'?></span></td></tr><?php endforeach;?></table><?php if(!$history):?><p class="muted">Aucun historique de club enregistré.</p><?php endif;?></div></section>
   <?php else:?><section class="panel"><p>Votre compte n'est pas encore associé à un profil nageur. Contactez l'administrateur.</p></section><?php endif;?>
 <?php endif; ?>
-<footer>SwimPro · Gestion des compétitions de natation</footer></main></div></body></html>
+<footer>SwimPro · Voici la modefication</footer></main></div></body></html>
