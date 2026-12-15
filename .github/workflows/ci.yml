@@ -12,7 +12,7 @@ on:
 
 jobs:
   php-lint:
-    name: Vérification syntaxe PHP
+    name: Vérification syntaxe PHP et tests PHPUnit
     runs-on: ubuntu-latest
 
     steps:
@@ -23,9 +23,17 @@ jobs:
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
+          extensions: dom, mbstring, xml
 
       - name: Vérifier les fichiers PHP
         run: |
           find . -type f -name "*.php" \
             -not -path "./.git/*" \
+            -not -path "./vendor/*" \
             -print0 | xargs -0 -n1 php -l
+
+      - name: Installer les dépendances Composer
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Exécuter les tests PHPUnit
+        run: composer test
